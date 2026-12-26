@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import { Product, ProductListResponse } from "@/types/product"
 import { getErrorMessage } from "@/lib/getErrorMessage"
+import ErrorAlert from "@/custom_components/ErrorAlert"
 
 export default function Home() {
 
@@ -37,36 +38,43 @@ export default function Home() {
         totalStock = totalStock + p.stock
     }
 
+    const stats = [
+        { label: "Total Products", value: totalProducts },
+        { label: "Active Products", value: activeProducts },
+        { label: "Total Stock", value: totalStock }
+    ]
+
     return (
-        <main className="pageContainer">
-            <h1 className="pageTitle">Product Inventory Dashboard</h1>
-            <p className="tagline">Keep track of your products and stock in one place</p>
+        <main className="mx-auto max-w-5xl px-4 py-8">
+            {/* Task 1: boro, bold, blue heading */}
+            <h1 className="text-4xl font-bold text-blue-600 dark:text-blue-400">Product Inventory Dashboard</h1>
+            <p className="mt-2 mb-6 text-slate-500 dark:text-slate-400">Keep track of your products and stock in one place</p>
 
             {
-                (errorMsg) ? (<p className="errorText">{errorMsg}</p>) : ("")
+                (errorMsg) ? (<ErrorAlert message={errorMsg}></ErrorAlert>) : ("")
             }
 
             {
                 (loading) ? (
-                    <p>Loading...</p>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {
+                            [1, 2, 3].map((n) => (
+                                <div key={n} className="h-28 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-700"></div>
+                            ))
+                        }
+                    </div>
                 ) : (errorMsg) ? (
                     ""
                 ) : (
-                    <div className="statGrid">
-                        <div className="statBox">
-                            <p className="statNumber">{totalProducts}</p>
-                            <p>Total Products</p>
-                        </div>
-
-                        <div className="statBox">
-                            <p className="statNumber">{activeProducts}</p>
-                            <p>Active Products</p>
-                        </div>
-
-                        <div className="statBox">
-                            <p className="statNumber">{totalStock}</p>
-                            <p>Total Stock</p>
-                        </div>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {
+                            stats.map((s) => (
+                                <div key={s.label} className="rounded-lg border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
+                                    <p className="text-4xl font-bold text-brand dark:text-blue-400">{s.value}</p>
+                                    <p className="mt-1 text-slate-600 dark:text-slate-300">{s.label}</p>
+                                </div>
+                            ))
+                        }
                     </div>
                 )
             }

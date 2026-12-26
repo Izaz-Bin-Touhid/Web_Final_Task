@@ -5,6 +5,9 @@ import Link from "next/link"
 import axios from "axios"
 import { Product, ProductListResponse, ProductResponse } from "@/types/product"
 import ProductCard from "@/custom_components/ProductCard"
+import Button from "@/custom_components/Button"
+import ErrorAlert from "@/custom_components/ErrorAlert"
+import SkeletonCard from "@/custom_components/SkeletonCard"
 import { getErrorMessage } from "@/lib/getErrorMessage"
 
 export default function ProductsPage() {
@@ -93,53 +96,66 @@ export default function ProductsPage() {
     const categories = [...new Set(products.map((p) => p.category))]
 
     return (
-        <main className="pageContainer">
-            <h1 className="pageTitle">Products</h1>
-            <p className="tagline">All products in the inventory</p>
+        <main className="mx-auto max-w-5xl px-4 py-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h1 className="text-3xl font-bold">Products</h1>
+                    <p className="text-slate-500 dark:text-slate-400">All products in the inventory</p>
+                </div>
 
-            <Link className="link" href="/products/new">+ Add Product</Link>
+                <Link className="rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark" href="/products/new">+ Add Product</Link>
+            </div>
 
-            <form className="searchRow" onSubmit={(e) => {
+            <form className="my-6 flex flex-col gap-2 sm:flex-row sm:items-center" onSubmit={(e) => {
                 e.preventDefault()
                 searchProducts()
             }}>
-                <label htmlFor="keyword">Search:</label>
-                <input type="text" id="keyword" placeholder="Product name" value={keyword} onChange={(e) => {
-                    setKeyword(e.target.value)
-                }}></input>
-                <input className="button" type="submit" value="Search"></input>
+                <label className="text-sm font-semibold" htmlFor="keyword">Search</label>
+                <input
+                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand sm:max-w-xs dark:border-slate-600 dark:bg-slate-800"
+                    type="text" id="keyword" placeholder="Product name" value={keyword} onChange={(e) => {
+                        setKeyword(e.target.value)
+                    }}></input>
+                <Button type="submit">Search</Button>
             </form>
 
-            <div className="categoryRow">
-                <span>Categories:</span>
+            <div className="mb-6 flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold">Categories:</span>
                 {
                     categories.map((c) => (
-                        <Link className="link" key={c} href={`/products/category/${encodeURIComponent(c)}`}>{c}</Link>
+                        <Link
+                            className="rounded-full bg-brand-light px-3 py-1 text-sm font-semibold text-brand-dark hover:bg-brand hover:text-white dark:bg-slate-700 dark:text-blue-300 dark:hover:bg-brand dark:hover:text-white"
+                            key={c} href={`/products/category/${encodeURIComponent(c)}`}
+                        >{c}</Link>
                     ))
                 }
             </div>
 
             {
-                (errorMsg) ? (<p className="errorText">{errorMsg}</p>) : ("")
+                (errorMsg) ? (<ErrorAlert message={errorMsg}></ErrorAlert>) : ("")
             }
 
             {
                 (loading) ? (
-                    <p>Loading...</p>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {
+                            [1, 2, 3, 4, 5, 6].map((n) => (
+                                <SkeletonCard key={n}></SkeletonCard>
+                            ))
+                        }
+                    </div>
                 ) : (products.length === 0 && !errorMsg) ? (
-                    <p>No products yet</p>
+                    <p className="text-slate-500 dark:text-slate-400">No products yet</p>
                 ) : (
-                    <div className="productGrid">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {
                             products.map((p) => (
-                                <div key={p.id}>
-                                    <ProductCard product={p}></ProductCard>
-
-                                    <div className="cardActions">
-                                        <button className="button" onClick={() => toggleActive(p.id)}>Toggle Active</button>
-                                        <button className="button dangerButton" onClick={() => deleteProduct(p.id)}>Delete</button>
+                                <ProductCard key={p.id} product={p}>
+                                    <div className="mt-4 flex flex-wrap gap-2">
+                                        <Button variant="secondary" onClick={() => toggleActive(p.id)}>Toggle Active</Button>
+                                        <Button variant="danger" onClick={() => deleteProduct(p.id)}>Delete</Button>
                                     </div>
-                                </div>
+                                </ProductCard>
                             ))
                         }
                     </div>

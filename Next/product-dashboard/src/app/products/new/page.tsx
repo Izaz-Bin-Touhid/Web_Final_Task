@@ -52,21 +52,18 @@ export default function NewProductPage() {
     }
 
     return (
-        <main className="pageContainer">
-            <h1 className="pageTitle">Add Product</h1>
+        <main className="mx-auto max-w-5xl px-4 py-8">
+            <h1 className="mb-4 text-3xl font-bold">Add Product</h1>
 
             <ProductForm
                 initialValues={emptyForm}
                 submitText="Add Product"
+                errorMsg={errorMsg}
                 onSubmit={createProduct}
             ></ProductForm>
 
-            {
-                (errorMsg) ? (<p className="errorText">{errorMsg}</p>) : ("")
-            }
-
-            <p className="backLink">
-                <Link className="link" href="/products">Back to products</Link>
+            <p className="mt-6">
+                <Link className="font-semibold text-brand hover:underline dark:text-blue-400" href="/products">Back to products</Link>
             </p>
         </main>
     )
