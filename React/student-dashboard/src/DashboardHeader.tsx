@@ -1,5 +1,7 @@
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
 import StatBadge from './StatBadge.tsx'
+import { ThemeContext } from './ThemeContext.tsx'
 
 interface dashboardHeaderProps {
     title: string,
@@ -9,8 +11,15 @@ interface dashboardHeaderProps {
 }
 
 export default function DashboardHeader({ title, tagline, totalStudents, favoriteCount }: dashboardHeaderProps) {
+
+    const { theme, toggleTheme } = useContext(ThemeContext)
+
     return (
         <header className="dashboardHeader">
+            <button className="themeBtn" onClick={toggleTheme}>
+                {(theme === "light") ? ("🌙 Dark Mode") : ("☀️ Light Mode")}
+            </button>
+
             <h1>{title}</h1>
             <p className="tagline">{tagline}</p>
 

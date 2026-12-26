@@ -211,3 +211,119 @@ body {
   text-align: center;
   color: var(--muted-color);
 }
+
+/* ---------- Lab 3 ---------- */
+
+/* Theme: .dark class CSS variable gulo bodle dey, tai shob component er rong bodlay */
+.page {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.dark {
+  --primary-color: #3b82f6;
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-color: #f1f5f9;
+  --muted-color: #94a3b8;
+}
+
+.dashboardHeader {
+  position: relative;
+}
+
+.themeBtn {
+  position: absolute;
+  top: var(--spacing);
+  right: var(--spacing);
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius);
+  background-color: white;
+  color: #1e293b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.searchBar,
+.formRow input {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+/* AddStudentForm */
+.formCard {
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  margin-bottom: var(--spacing);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.formCard h2 {
+  margin-top: 0;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.formRow label {
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.formRow input {
+  padding: 8px;
+  font-size: var(--font-size-text);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.errorText {
+  margin: 4px 0 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.submitBtn,
+.resetBtn {
+  padding: 8px 16px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submitBtn {
+  background-color: #16a34a;
+}
+
+.resetBtn {
+  background-color: #64748b;
+}
+
+.successMsg {
+  margin: 12px 0 0;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #dcfce7;
+  color: #166534;
+  font-weight: bold;
+}
+
+/* Remove button */
+.removeBtn {
+  margin-top: var(--spacing);
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: white;
+  cursor: pointer;
+}

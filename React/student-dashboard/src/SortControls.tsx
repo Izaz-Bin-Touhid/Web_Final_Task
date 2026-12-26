@@ -1,11 +1,10 @@
-import PropTypes from 'prop-types'
+import { useContext } from 'react'
+import { StudentContext } from './StudentContext.tsx'
 
-interface sortControlsProps {
-    sortBy: string,
-    setSortBy: (value: string) => void
-}
+export default function SortControls() {
 
-export default function SortControls({ sortBy, setSortBy }: sortControlsProps) {
+    const { sortBy, setSortBy } = useContext(StudentContext)
+
     return (
         <div className="sortControls">
             <span>Sort by:</span>
@@ -26,9 +25,4 @@ export default function SortControls({ sortBy, setSortBy }: sortControlsProps) {
             >Default</button>
         </div>
     )
-}
-
-SortControls.propTypes = {
-    sortBy: PropTypes.string.isRequired,
-    setSortBy: PropTypes.func.isRequired
 }

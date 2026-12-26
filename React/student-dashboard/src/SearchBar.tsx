@@ -1,11 +1,10 @@
-import PropTypes from 'prop-types'
+import { useContext } from 'react'
+import { StudentContext } from './StudentContext.tsx'
 
-interface searchBarProps {
-    query: string,
-    setQuery: (value: string) => void
-}
+export default function SearchBar() {
 
-export default function SearchBar({ query, setQuery }: searchBarProps) {
+    const { query, setQuery } = useContext(StudentContext)
+
     return (
         <input
             className="searchBar"
@@ -17,9 +16,4 @@ export default function SearchBar({ query, setQuery }: searchBarProps) {
             }}
         ></input>
     )
-}
-
-SearchBar.propTypes = {
-    query: PropTypes.string.isRequired,
-    setQuery: PropTypes.func.isRequired
 }

@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
-import type { courseType } from './App.tsx'
+import { StudentContext } from './StudentContext.tsx'
+import type { courseType } from './StudentContext.tsx'
 import CourseTag from './CourseTag.tsx'
 import StatBadge from './StatBadge.tsx'
 
@@ -10,25 +11,20 @@ interface studentCardProps {
     avatar: string,
     gpa: number,
     major: string,
-    courses: courseType[],
-    favorite: boolean,
-    onToggleFavorite: (id: number) => void
+    courses: courseType[]
 }
 
-export default function StudentCard({ name, id, avatar, gpa, major, courses, favorite, onToggleFavorite }: studentCardProps) {
+export default function StudentCard({ name, id, avatar, gpa, major, courses }: studentCardProps) {
 
-    let [isFavorite, setIsFavorite] = useState<boolean>(favorite)
+    const { favoriteIds, toggleFavorite, removeStudent } = useContext(StudentContext)
 
-    function handleFavorite() {
-        setIsFavorite(!isFavorite)
-        onToggleFavorite(id)
-    }
+    const isFavorite = favoriteIds.includes(id)
 
     return (
         <div className="studentCard">
             <button
                 className={(isFavorite) ? ("favBtn active") : ("favBtn")}
-                onClick={handleFavorite}
+                onClick={() => toggleFavorite(id)}
             >
                 {(isFavorite) ? ("★") : ("☆")}
             </button>
@@ -50,6 +46,8 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses, fav
                     ))
                 }
             </div>
+
+            <button className="removeBtn" onClick={() => removeStudent(id)}>Remove Student</button>
         </div>
     )
 }
@@ -65,7 +63,5 @@ StudentCard.propTypes = {
             courseName: PropTypes.string.isRequired,
             color: PropTypes.string.isRequired
         })
-    ).isRequired,
-    favorite: PropTypes.bool.isRequired,
-    onToggleFavorite: PropTypes.func.isRequired
+    ).isRequired
 }
