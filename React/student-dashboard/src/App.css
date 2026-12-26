@@ -119,3 +119,95 @@ body {
   border-radius: 999px;
   font-size: 13px;
 }
+
+/* ---------- Lab 2 ---------- */
+
+.headerBadges {
+  justify-content: flex-start;
+}
+
+/* SearchBar + SortControls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing);
+  margin-bottom: var(--spacing);
+}
+
+.searchBar {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px;
+  font-size: var(--font-size-text);
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius);
+}
+
+.sortControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sortBtn {
+  padding: 8px 12px;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius);
+  background-color: var(--card-bg);
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+.sortBtn.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Favorite button */
+.studentCard {
+  position: relative;
+}
+
+.favBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  color: var(--muted-color);
+  cursor: pointer;
+}
+
+.favBtn.active {
+  color: #f59e0b;
+}
+
+/* Loading spinner */
+.loading {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  border: 5px solid #cbd5e1;
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.noResult {
+  text-align: center;
+  color: var(--muted-color);
+}

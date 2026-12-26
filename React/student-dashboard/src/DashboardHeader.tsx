@@ -4,10 +4,11 @@ import StatBadge from './StatBadge.tsx'
 interface dashboardHeaderProps {
     title: string,
     tagline: string,
-    totalStudents: number
+    totalStudents: number,
+    favoriteCount: number
 }
 
-export default function DashboardHeader({ title, tagline, totalStudents }: dashboardHeaderProps) {
+export default function DashboardHeader({ title, tagline, totalStudents, favoriteCount }: dashboardHeaderProps) {
     return (
         <header className="dashboardHeader">
             <h1>{title}</h1>
@@ -19,7 +20,10 @@ export default function DashboardHeader({ title, tagline, totalStudents }: dashb
                 <a href="#">Courses</a>
             </nav>
 
-            <StatBadge label="Total Students" value={totalStudents}></StatBadge>
+            <div className="badgeRow headerBadges">
+                <StatBadge label="Total Students" value={totalStudents}></StatBadge>
+                <StatBadge label="Favorites" value={favoriteCount}></StatBadge>
+            </div>
         </header>
     )
 }
@@ -27,5 +31,6 @@ export default function DashboardHeader({ title, tagline, totalStudents }: dashb
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
     tagline: PropTypes.string.isRequired,
-    totalStudents: PropTypes.number.isRequired
+    totalStudents: PropTypes.number.isRequired,
+    favoriteCount: PropTypes.number.isRequired
 }
