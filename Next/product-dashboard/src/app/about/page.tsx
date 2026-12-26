@@ -9,7 +9,7 @@ export default function About() {
                     It shows all products, their price, stock and category, and the details of each product.
                 </p>
                 <p>Name: Izaz Bin Touhid</p>
-                <p>ID: XX-XXXXX-X</p>
+                <p>ID: 123456</p>
             </div>
         </main>
     )

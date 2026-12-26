@@ -91,3 +91,47 @@ body {
 .link:hover {
   text-decoration: underline;
 }
+
+/* ---------- Lab 2 ---------- */
+
+.searchRow,
+.categoryRow,
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.searchRow input[type="text"] {
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  min-width: 220px;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dangerButton {
+  background-color: var(--danger-color);
+}
+
+.errorText {
+  color: var(--danger-color);
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.backLink {
+  margin-top: var(--spacing);
+}
