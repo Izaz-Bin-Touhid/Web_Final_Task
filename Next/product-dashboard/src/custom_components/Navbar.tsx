@@ -16,6 +16,7 @@ export default function Navbar() {
     const links = [
         { href: "/", label: "Home", active: pathname === "/" },
         { href: "/products", label: "Products", active: pathname.startsWith("/products") },
+        { href: "/rendering", label: "Rendering", active: pathname.startsWith("/rendering") },
         { href: "/about", label: "About", active: pathname === "/about" },
         { href: "/help", label: "Help", active: pathname === "/help" }
     ]
